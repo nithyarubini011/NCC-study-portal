@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#001f54"><meta name="description" content="Offline-first learning portal for NCC Air Wing cadets">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/air-wing-portal-crest.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"><title>NCC Air Wing Study Portal</title>
+</head>
+<body>
+  <header class="nav" id="top">
+    <a class="brand" href="#home" aria-label="Home"><img src="assets/air-wing-portal-crest.png" alt="Air Wing Study Portal crest"><span><b>NCC AIR WING</b><small>STUDY PORTAL</small></span></a>
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+    <nav id="navLinks"><a href="#home">Home</a><a href="#materials">Materials</a><a href="#generator">Question Papers</a><a href="#practice">Practice</a><a href="#workspace">Workspace</a><a href="#about">About</a></nav>
+    <div class="nav-actions"><button class="icon-btn" id="searchBtn" aria-label="Search">⌕</button><button class="icon-btn" id="themeBtn" aria-label="Toggle theme">☾</button></div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-shade"></div><div class="radar"></div>
+      <div class="hero-content reveal"><span class="eyebrow">CADET LEARNING COMMAND</span><img class="hero-mark" src="assets/air-wing-portal-crest.png" alt="Air Wing Study Portal crest">
+        <h1>NCC AIR WING<br><em>STUDY PORTAL</em></h1><p class="motto">UNITY AND DISCIPLINE</p><p class="hero-copy">Learn <i>•</i> Practice <i>•</i> Excel</p>
+        <div class="hero-buttons"><a class="btn primary" href="#materials">Start learning <span>→</span></a><button class="btn ghost" id="installBtn" hidden>Install app</button></div>
+      </div>
+      <div class="mission-strip"><span><b>04</b> Official resources</span><span><b>100%</b> Local & private</span><span><b>24/7</b> Offline ready</span></div>
+    </section>
+
+    <section class="section dashboard" id="dashboard">
+      <div class="section-head"><div><span class="eyebrow dark">MISSION CONTROL</span><h2>Your learning dashboard</h2></div><p>Everything you need to stay on course.</p></div>
+      <div class="stats"><article><span>◴</span><div><b id="statProgress">0%</b><small>Reading progress</small></div></article><article><span>✓</span><div><b id="statQuestions">0</b><small>Questions practised</small></div></article><article><span>◇</span><div><b id="statTests">0</b><small>Tests completed</small></div></article><article><span>☆</span><div><b id="statBookmarks">0</b><small>Bookmarks</small></div></article></div>
+    </section>
+
+    <section class="section tinted" id="materials">
+      <div class="section-head"><div><span class="eyebrow dark">STUDY LIBRARY</span><h2>Flight manuals for your mission</h2></div><button class="text-btn" id="addBookBtn">＋ Add resource</button></div>
+      <div class="book-grid" id="bookGrid"></div>
+    </section>
+
+    <section class="section generator" id="generator">
+      <div class="section-head light"><div><span class="eyebrow">PAPER GENERATOR</span><h2>Build a focused question paper</h2></div><p>Questions are derived only from text you provide from the selected material.</p></div>
+      <div class="generator-grid">
+        <form id="generatorForm" class="glass panel">
+          <label>Study material<select id="genBook"></select></label><div class="two"><label>Source<select id="genSource"><option>Current Topic</option><option>Current Chapter</option><option>Entire Book</option></select></label><label>Question type<select id="genType"><option value="mixed">Mixed</option><option value="one">1 Mark</option><option value="five">5 Marks</option></select></label></div>
+          <div class="two"><label>Count<input id="genCount" type="number" min="2" max="50" value="10"></label><label>Difficulty<select id="genDifficulty"><option>Medium</option><option>Easy</option><option>Hard</option></select></label></div>
+          <label>Textbook excerpt <small>(required — paste the relevant chapter/topic text)</small><textarea id="sourceText" rows="8" placeholder="Paste exact text from the selected book here. The generator never uses outside knowledge."></textarea></label>
+          <label class="toggle"><input id="randomize" type="checkbox" checked><span></span> Randomize questions</label><button class="btn gold" type="submit">Generate paper ✦</button>
+        </form>
+        <div class="paper panel" id="paper"><div class="empty-state"><span>✦</span><h3>Ready for take-off</h3><p>Add a textbook excerpt, choose your settings and generate a paper.</p></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="practice">
+      <div class="section-head"><div><span class="eyebrow dark">PRACTICE RANGE</span><h2>Test, review, improve</h2></div><p>Quick drills are built from your locally saved questions.</p></div>
+      <div class="practice-card"><div><span class="practice-icon">◎</span><h3>Cadet quick test</h3><p>Answer saved questions against the clock and build your local score history.</p></div><div class="practice-side"><b id="bestScore">—</b><small>Personal best</small><button class="btn primary" id="startTestBtn">Start test</button></div></div>
+      <div id="quiz" class="quiz" hidden></div>
+    </section>
+
+    <section class="section tinted" id="workspace">
+      <div class="section-head"><div><span class="eyebrow dark">CADET WORKSPACE</span><h2>Your notes & saved items</h2></div><div><button class="text-btn" id="exportBtn">Export backup</button><label class="text-btn file-label">Import backup<input id="importInput" type="file" accept="application/json"></label></div></div>
+      <div class="workspace-grid"><article class="workspace-card"><header><span>✎</span><div><h3>Field notes</h3><small>Auto-saved on this device</small></div></header><input id="noteTitle" placeholder="Note title"><textarea id="noteBody" rows="7" placeholder="Capture definitions, revision points and questions…"></textarea><button class="btn primary" id="saveNoteBtn">Save note</button><div id="notesList" class="mini-list"></div></article><article class="workspace-card"><header><span>☆</span><div><h3>Bookmarks</h3><small>Your marked resources</small></div></header><div id="bookmarkList" class="mini-list"></div></article><article class="workspace-card upload"><header><span>⇧</span><div><h3>Question papers</h3><small>PDF, DOCX or images — stored locally</small></div></header><input id="paperTitle" placeholder="Paper title"><select id="paperBook"></select><input id="paperYear" type="number" placeholder="Year"><input id="paperFile" type="file" accept=".pdf,.docx,image/*"><button class="btn primary" id="savePaperBtn">Add paper</button><div id="uploadsList" class="mini-list"></div></article></div>
+    </section>
+
+    <section class="section about" id="about"><div class="section-head"><div><span class="eyebrow dark">KNOW YOUR WING</span><h2>Grounded in purpose</h2></div></div><div class="about-grid" id="aboutGrid"></div></section>
+  </main>
+
+  <footer><div class="footer-brand"><img src="assets/air-wing-portal-crest.png" alt=""><div><b>NCC AIR WING STUDY PORTAL</b><small>Unity and Discipline</small></div></div><div><b>Navigate</b><a href="#materials">Study Materials</a><a href="#generator">Question Papers</a><a href="#practice">Practice Tests</a></div><div><b>Workspace</b><a href="#workspace">Bookmarks</a><a href="#workspace">Notes</a><a href="#about">About</a></div><p>Built for cadets • Local-first PWA<br><small>Version 1.0 · © 2026</small></p></footer>
+
+  <dialog id="bookDialog"><form method="dialog" id="bookForm"><header><h3>Add study resource</h3><button value="cancel" aria-label="Close">×</button></header><label>Book title<input id="newBookTitle" required></label><label>Description<textarea id="newBookDesc" rows="3"></textarea></label><label>Google Drive or PDF link<input id="newBookUrl" type="url" required></label><button class="btn primary" value="default">Save resource</button></form></dialog>
+  <dialog id="searchDialog"><form method="dialog"><header><h3>Search command</h3><button value="cancel" aria-label="Close">×</button></header><input id="globalSearch" class="search-input" placeholder="Search books, notes, bookmarks…" autofocus><div id="searchResults" class="search-results"></div></form></dialog>
+  <div id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body></html>
